@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "BterNet Proxy Switcher",
+  "short_name": "BterNet Proxy",
+  "version": "1.0.0",
+  "description": "Smart browser proxy manager and Auto Switch router for BterNet (Chrome, Edge, Brave, Firefox)",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "proxy-switcher@bternet.app",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "BterNet Proxy Switcher",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["iran_domains.js", "shared.js", "background.js"]
+  },
+  "permissions": [
+    "proxy",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

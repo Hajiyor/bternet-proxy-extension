@@ -1,0 +1,424 @@
+/* Hallmark Dusk (sage-apricot / smoked glass) × Unslop quiet chrome × Astryx primitives */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root,
+[data-theme="betrnet"] {
+  --paper: oklch(15.5% 0.015 166);
+  --paper-2: oklch(19% 0.017 166);
+  --paper-3: oklch(22.5% 0.018 166);
+  --glass: oklch(18.5% 0.016 166 / 0.86);
+  --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.08), inset 0 0 0 1px oklch(100% 0 0 / 0.05);
+  --shadow-card: 0 28px 64px -28px oklch(6% 0.02 166 / 0.72);
+  --shadow-menu: 0 16px 36px -12px oklch(4% 0.02 166 / 0.75);
+  --ink: oklch(95.5% 0.008 160);
+  --ink-2: oklch(84% 0.012 162);
+  --muted: oklch(66% 0.016 162);
+  --rule: oklch(100% 0 0 / 0.08);
+  --rule-strong: oklch(100% 0 0 / 0.14);
+  --hover-bg: oklch(100% 0 0 / 0.045);
+  --active-bg: oklch(100% 0 0 / 0.075);
+  --signal-warn: oklch(81% 0.105 68);
+  --danger: oklch(72% 0.14 22);
+  --danger-bg: oklch(72% 0.14 22 / 0.10);
+  --danger-bd: oklch(72% 0.14 22 / 0.24);
+}
+
+[data-theme="dark"] {
+  /* Pure Hallmark Dusk Slate */
+  --paper: oklch(17.5% 0.014 268);
+  --paper-2: oklch(21% 0.016 268);
+  --paper-3: oklch(25% 0.017 268);
+  --glass: oklch(21.5% 0.017 268 / 0.88);
+  --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.09), inset 0 0 0 1px oklch(100% 0 0 / 0.055);
+  --shadow-card: 0 32px 70px -30px oklch(8% 0.02 268 / 0.72);
+  --shadow-menu: 0 18px 40px -12px oklch(6% 0.02 268 / 0.78);
+  --ink: oklch(96% 0.006 75);
+  --ink-2: oklch(85% 0.010 262);
+  --muted: oklch(70% 0.016 262);
+  --rule: oklch(100% 0 0 / 0.08);
+  --rule-strong: oklch(100% 0 0 / 0.14);
+  --hover-bg: oklch(100% 0 0 / 0.045);
+  --active-bg: oklch(100% 0 0 / 0.075);
+  --signal-warn: oklch(83% 0.095 62);
+  --danger: oklch(72% 0.14 22);
+  --danger-bg: oklch(72% 0.14 22 / 0.10);
+  --danger-bd: oklch(72% 0.14 22 / 0.24);
+}
+
+[data-theme="light"] {
+  /* Hallmark Bone Well */
+  --paper: oklch(95.5% 0.008 75);
+  --paper-2: oklch(92.5% 0.009 75);
+  --paper-3: oklch(99.5% 0.003 75);
+  --glass: oklch(99.2% 0.004 75 / 0.96);
+  --glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.9), inset 0 0 0 1px oklch(21% 0.016 268 / 0.08);
+  --shadow-card: 0 24px 54px -26px oklch(21% 0.02 268 / 0.14);
+  --shadow-menu: 0 14px 32px -10px oklch(21% 0.02 268 / 0.16);
+  --ink: oklch(21% 0.016 268);
+  --ink-2: oklch(34% 0.018 266);
+  --muted: oklch(49% 0.016 265);
+  --rule: oklch(21% 0.016 268 / 0.09);
+  --rule-strong: oklch(21% 0.016 268 / 0.16);
+  --hover-bg: oklch(21% 0.016 268 / 0.045);
+  --active-bg: oklch(21% 0.016 268 / 0.075);
+  --signal-warn: oklch(62% 0.13 58);
+  --danger: oklch(54% 0.17 24);
+  --danger-bg: oklch(54% 0.17 24 / 0.08);
+  --danger-bd: oklch(54% 0.17 24 / 0.22);
+}
+
+:root,
+[data-accent="green"] {
+  /* Hallmark Dusk Sage dial */
+  --accent: oklch(78% 0.105 162);
+  --accent-hi: oklch(83% 0.095 162);
+  --accent-ink: oklch(17% 0.032 162);
+  --accent-soft: oklch(78% 0.105 162 / 0.12);
+  --accent-bd: oklch(78% 0.105 162 / 0.28);
+  --focus: oklch(80% 0.10 162);
+}
+
+[data-theme="light"][data-accent="green"] {
+  --accent: oklch(52% 0.12 162);
+  --accent-hi: oklch(46% 0.12 162);
+  --accent-ink: oklch(99% 0.005 162);
+  --accent-soft: oklch(52% 0.12 162 / 0.10);
+  --accent-bd: oklch(52% 0.12 162 / 0.24);
+}
+
+[data-accent="cyan"] {
+  /* Hallmark Dusk Periwinkle/Cyan dial */
+  --accent: oklch(77% 0.10 250);
+  --accent-hi: oklch(83% 0.085 250);
+  --accent-ink: oklch(19% 0.035 250);
+  --accent-soft: oklch(77% 0.10 250 / 0.12);
+  --accent-bd: oklch(77% 0.10 250 / 0.28);
+  --focus: oklch(80% 0.10 250);
+}
+
+[data-theme="light"][data-accent="cyan"] {
+  --accent: oklch(52% 0.13 250);
+  --accent-hi: oklch(46% 0.13 250);
+  --accent-ink: oklch(99% 0.005 250);
+  --accent-soft: oklch(52% 0.13 250 / 0.10);
+  --accent-bd: oklch(52% 0.13 250 / 0.24);
+}
+
+[data-accent="amber"] {
+  /* Hallmark Apricot dial */
+  --accent: oklch(82% 0.105 66);
+  --accent-hi: oklch(86% 0.095 66);
+  --accent-ink: oklch(20% 0.035 66);
+  --accent-soft: oklch(82% 0.105 66 / 0.13);
+  --accent-bd: oklch(82% 0.105 66 / 0.30);
+  --focus: oklch(84% 0.10 66);
+}
+
+[data-theme="light"][data-accent="amber"] {
+  --accent: oklch(58% 0.13 62);
+  --accent-hi: oklch(52% 0.13 62);
+  --accent-ink: oklch(99% 0.005 62);
+  --accent-soft: oklch(58% 0.13 62 / 0.10);
+  --accent-bd: oklch(58% 0.13 62 / 0.26);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+}
+
+.mono {
+  font-family: "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* --- Astryx Button Primitives --- */
+.ax-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.ax-btn:active {
+  transform: scale(0.98);
+}
+
+.ax-btn:focus-visible,
+.ax-icon-btn:focus-visible,
+.ax-menu-trigger:focus-visible,
+.ax-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ax-btn--sm {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 11.5px;
+}
+
+.ax-btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.28);
+}
+.ax-btn--primary:hover {
+  background: var(--accent-hi);
+}
+
+.ax-btn--secondary {
+  background: var(--hover-bg);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+.ax-btn--secondary:hover {
+  background: var(--active-bg);
+}
+
+.ax-btn--ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.ax-btn--ghost:hover {
+  background: var(--hover-bg);
+  color: var(--ink);
+}
+
+.ax-btn--destructive {
+  background: var(--danger-bg);
+  border-color: var(--danger-bd);
+  color: var(--danger);
+}
+.ax-btn--destructive:hover {
+  background: oklch(72% 0.14 22 / 0.18);
+}
+
+.ax-btn--ghost-danger {
+  background: transparent;
+  color: var(--muted);
+}
+.ax-btn--ghost-danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* --- Astryx IconButton --- */
+.ax-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.ax-icon-btn--sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.ax-icon-btn:hover {
+  background: var(--hover-bg);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.ax-icon-btn--danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-bd);
+}
+
+/* --- Astryx DropdownMenu --- */
+.ax-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.ax-menu-trigger {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ax-menu-trigger:hover {
+  border-color: var(--rule-strong);
+  background: var(--paper-3);
+}
+
+.ax-menu-trigger--sm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  border-radius: 8px;
+}
+
+.ax-menu-trigger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ax-menu-caret {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+
+.ax-menu-wrap.open .ax-menu-caret {
+  transform: rotate(180deg);
+}
+
+.ax-menu-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  inset-inline-end: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 240px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: var(--shadow-menu);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ax-menu-popover--up {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+
+.ax-menu-wrap.open .ax-menu-popover {
+  display: flex;
+  animation: axPopIn 0.11s ease-out;
+}
+
+@keyframes axPopIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ax-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 9px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: start;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.ax-menu-item:hover {
+  background: var(--hover-bg);
+  color: var(--ink);
+}
+
+.ax-menu-item.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ax-menu-item-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

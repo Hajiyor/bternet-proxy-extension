@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "BterNet Proxy Switcher",
+  "short_name": "BterNet Proxy",
+  "version": "1.0.0",
+  "description": "کنترل هوشمند پروکسی مرورگر و مسیریابی خودکار (Auto Switch) هماهنگ با کلاینت BterNet",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "BterNet Proxy Switcher",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "proxy",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}

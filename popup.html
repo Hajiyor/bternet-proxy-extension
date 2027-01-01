@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="betrnet" data-accent="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BterNet Proxy</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="BterNet" class="logo" />
+        <div class="brand-text">
+          <span class="brand-name">BterNet Proxy</span>
+          <span class="brand-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="brand-sub" id="active-status-text">در حال بارگذاری…</span>
+          </span>
+        </div>
+      </div>
+      <button class="ax-icon-btn ax-icon-btn--sm" id="btn-options" title="تنظیمات و پروفایل‌ها" aria-label="تنظیمات">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Failed Resources Alert (auto-shown when current tab has failed requests) -->
+    <section class="failed-box hidden" id="failed-box">
+      <button class="failed-trigger" id="btn-toggle-failed" type="button" aria-expanded="false">
+        <span class="failed-lead">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="failed-summary-text">0 منبع با خطا مواجه شد</span>
+        </span>
+        <svg class="failed-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="failed-drawer hidden" id="failed-drawer">
+        <div class="failed-list" id="failed-list"></div>
+        <div class="failed-actions">
+          <div class="dd-slot" id="dd-failed-target"></div>
+          <button class="ax-btn ax-btn--primary ax-btn--sm" id="btn-failed-apply" type="button">افزودن و رفرش</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" role="menu" aria-labelledby="lbl-main-modes">
+      <div class="section-label" id="lbl-main-modes">حالت‌ها</div>
+      <div class="mode-list">
+        <button class="mode-row" data-mode="direct" role="menuitemradio" aria-checked="false">
+          <span class="mode-icon direct-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+          <span class="mode-title" id="lbl-direct">اتصال مستقیم</span>
+          <span class="mode-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </button>
+
+        <button class="mode-row" data-mode="system" role="menuitemradio" aria-checked="false">
+          <span class="mode-icon system-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </span>
+          <span class="mode-title" id="lbl-system">سیستم</span>
+          <span class="mode-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </button>
+
+        <button class="mode-row" data-mode="auto_switch" role="menuitemradio" aria-checked="false">
+          <span class="mode-icon auto-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          </span>
+          <span class="mode-title" id="lbl-auto">اتو سوییچ</span>
+          <span class="mode-meta" id="auto-switch-sub">7 قانون</span>
+          <span class="mode-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" role="menu" aria-labelledby="lbl-profiles">
+      <div class="section-header">
+        <span class="section-label" id="lbl-profiles">پروفایل‌ها</span>
+        <button class="ax-btn ax-btn--ghost ax-btn--sm btn-new-inline" id="btn-add-profile" type="button">+ جدید</button>
+      </div>
+      <div class="mode-list" id="profiles-list"></div>
+    </section>
+
+    <section class="quick-strip hidden" id="quick-site-card">
+      <div class="quick-top">
+        <span class="quick-host mono" id="quick-host">example.com</span>
+        <span class="quick-route-badge" id="quick-route-badge">—</span>
+      </div>
+      <div class="quick-actions">
+        <div class="dd-slot" id="dd-quick-target"></div>
+        <button class="ax-btn ax-btn--primary ax-btn--sm" id="btn-quick-apply" type="button">افزودن</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="iran_domains.js"></script>
+  <script src="shared.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
